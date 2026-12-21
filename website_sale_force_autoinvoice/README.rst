@@ -1,0 +1,59 @@
+.. image:: https://img.shields.io/badge/licence-AGPL--3-blue.svg
+   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+   :alt: License: AGPL-3
+
+=====================================================
+eCommerce: Auto-confirm / Auto-invoice Website Orders
+=====================================================
+
+* Enable autoconfirm and autoinvoice on quotations created form
+  webshop.
+* Intended for situations where you want e.g. orders that will be paid
+  by invoice have their Sale Orders immediately get confirmed (and optionally
+  also their draft invoice generated)
+
+Configuration
+=============
+
+Go to Website -> Configuration -> eCommerce -> Payment Providers and open a
+provider. Two new settings are available there:
+
+* **Auto Confirm**: when allowed, a custom provider (e.g. wire transfer)
+  confirms the sales order when the customer completes checkout with it,
+  and the order confirmation email is sent.
+
+  * The email template that gets sent upon order confirmation can be
+    chosen in Website -> Configuration -> Settings -> Order Confirmation
+    -> Email.
+
+* **Auto Create Invoice**: when allowed, also a draft invoice is created for
+  the order when the customer reaches the order confirmation page.
+
+Usage
+=====
+
+* Place an order in Odoo website shop as usual. The order gets the extra
+  processing steps the selected payment provider has configured.
+
+Known issues / Roadmap
+======================
+\-
+
+Credits
+=======
+
+Contributors
+------------
+
+* Aleksi Savijoki <aleksi.savijoki@futural.fi>
+* Valtteri Lattu <valtteri.lattu@futural.fi>
+* Timo Talvitie <timo.talvitie@futural.fi>
+
+Maintainer
+----------
+
+.. image:: https://futural.fi/templates/tawastrap/images/logo.png
+   :alt: Futural Oy
+   :target: https://futural.fi/
+
+This module is maintained by Futural Oy
