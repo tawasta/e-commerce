@@ -33,6 +33,12 @@ msgid "Auto Create Invoice"
 msgstr "Automaattinen laskun luonti"
 
 #. module: website_sale_force_autoinvoice
+#. odoo-python
+#: code:addons/website_sale_force_autoinvoice/models/payment_transaction.py:0
+msgid "Automatic confirmation or invoicing failed: %(error)s"
+msgstr "Automaattinen vahvistus tai laskutus epäonnistui: %(error)s"
+
+#. module: website_sale_force_autoinvoice
 #: model:ir.model.fields.selection,name:website_sale_force_autoinvoice.selection__payment_provider__auto_confirm__not_allowed
 #: model:ir.model.fields.selection,name:website_sale_force_autoinvoice.selection__payment_provider__auto_create_invoice__not_allowed
 msgid "Not allowed"

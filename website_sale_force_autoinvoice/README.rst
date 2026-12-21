@@ -26,14 +26,20 @@ provider. Two new settings are available there:
     chosen in Website -> Configuration -> Settings -> Order Confirmation
     -> Email.
 
-* **Auto Create Invoice**: when allowed, also a draft invoice is created for
-  the order when the customer reaches the order confirmation page.
+* **Auto Create Invoice**: when allowed together with Auto Confirm, a draft
+  invoice is also created for the order when it is confirmed. Products
+  invoiced on delivered quantities are invoiced later as usual. For card
+  and other online providers use Sales -> Configuration -> Settings ->
+  Automatic Invoice instead.
 
 Usage
 =====
 
 * Place an order in Odoo website shop as usual. The order gets the extra
   processing steps the selected payment provider has configured.
+* If confirmation or invoicing fails for whatever reason (e.g. no sales journal),
+  the payment stays pending and the error is noted on the order for staff 
+  to finish it.
 
 Known issues / Roadmap
 ======================

@@ -21,25 +21,23 @@
 from odoo import http
 from odoo.http import request
 
-from odoo.addons.website_sale.controllers.main import WebsiteSale
+from odoo.addons.payment.controllers.post_processing import PaymentPostProcessing
+from odoo.addons.payment_custom.controllers.main import CustomController
 
 
-class WebsiteSale(WebsiteSale):
+class CustomController(CustomController):
     @http.route()
-    def shop_payment_confirmation(self, **post):
-        """Create the invoice of the order before showing the confirmation page."""
-        sale_order_id = request.session.get("sale_last_order_id")
-        if sale_order_id:
-            # sudo: the visitor may be public; the order id comes from the
-            # server-side session, as in the core route
-            order = request.env["sale.order"].sudo().browse(sale_order_id)
-            # Only confirmed orders with something left to invoice: otherwise
-            # _create_invoices() raises, e.g. when the page is reloaded
-            if (
-                order.invoice_status == "to invoice"
-                and order.transaction_ids
-                and order.transaction_ids[0].provider_id.auto_create_invoice == "allow"
-            ):
-                order._create_invoices()
+    def custom_process_transaction(self, **post):
+        """Safety measure to allow auto-confirm only for the transaction of this
+        browser.
 
-        return super().shop_payment_confirmation(**post)
+        The route is public and finds the transaction by the posted, guessable
+        reference. The session holds the transaction the visitor created
+        themselves, so only that one may confirm its orders.
+        """
+        request.update_context(
+            force_autoinvoice_tx_id=request.session.get(
+                PaymentPostProcessing.MONITORED_TX_ID_KEY
+            )
+        )
+        return super().custom_process_transaction(**post)
