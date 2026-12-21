@@ -6,8 +6,11 @@
     <field name="inherit_id" ref="payment.payment_provider_form" />
     <field name="arch" type="xml">
       <field name="allow_express_checkout" position="after">
-        <field name="auto_confirm" />
-        <field name="auto_create_invoice" />
+        <field name="auto_confirm" invisible="code != 'custom'" />
+        <field
+          name="auto_create_invoice"
+          invisible="code != 'custom' or auto_confirm != 'allow'"
+        />
       </field>
     </field>
   </record>

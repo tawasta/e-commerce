@@ -22,7 +22,7 @@
     "name": "eCommerce: Auto-confirm / Auto-invoice Website Orders",
     "summary": "Enables autoconfirm and autoinvoice on quotations created from "
     "website orders.",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "category": "Website",
     "website": "https://github.com/tawasta/e-commerce",
     "author": "Futural",

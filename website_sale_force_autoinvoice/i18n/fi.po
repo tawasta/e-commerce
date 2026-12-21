@@ -23,6 +23,15 @@ msgid "Allow"
 msgstr "Sallittu"
 
 #. module: website_sale_force_autoinvoice
+#: model:ir.model.fields,help:website_sale_force_autoinvoice.field_payment_provider__auto_create_invoice
+msgid ""
+"Also create a draft invoice when the order is confirmed automatically. "
+"Requires Auto Confirm."
+msgstr ""
+"Luo myös laskuluonnos, kun tilaus vahvistetaan automaattisesti. Vaatii "
+"automaattisen vahvistuksen."
+
+#. module: website_sale_force_autoinvoice
 #: model:ir.model.fields,field_description:website_sale_force_autoinvoice.field_payment_provider__auto_confirm
 msgid "Auto Confirm"
 msgstr "Automaattinen vahvistus"
@@ -37,6 +46,16 @@ msgstr "Automaattinen laskun luonti"
 #: code:addons/website_sale_force_autoinvoice/models/payment_transaction.py:0
 msgid "Automatic confirmation or invoicing failed: %(error)s"
 msgstr "Automaattinen vahvistus tai laskutus epäonnistui: %(error)s"
+
+#. module: website_sale_force_autoinvoice
+#: model:ir.model.fields,help:website_sale_force_autoinvoice.field_payment_provider__auto_confirm
+msgid ""
+"Confirm the sales order and send the order confirmation email when the "
+"customer completes checkout with this provider, before the payment is "
+"received."
+msgstr ""
+"Vahvista myyntitilaus ja lähetä tilausvahvistus, kun asiakas viimeistelee "
+"tilauksen tällä maksutavalla, jo ennen kuin maksu on vastaanotettu."
 
 #. module: website_sale_force_autoinvoice
 #: model:ir.model.fields.selection,name:website_sale_force_autoinvoice.selection__payment_provider__auto_confirm__not_allowed
